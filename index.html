@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposly — AI Proposal Writer for Freelancers</title>
+<meta name="description" content="Generate professional, client-winning proposals in 60 seconds. Just fill in your details and Proposly writes a polished, ready-to-send proposal instantly." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #1a1a18;
+  --ink2: #4a4a46;
+  --ink3: #8a8a84;
+  --bg: #faf9f6;
+  --bg2: #f0ede6;
+  --bg3: #e8e3d8;
+  --gold: #c4a84f;
+  --gold-lt: #f0e8cc;
+  --gold-dk: #a8903e;
+  --green: #2d6a4f;
+  --green-lt: #d8eee4;
+  --red: #c0392b;
+  --red-lt: #fdf0ee;
+  --border: rgba(26,26,24,0.12);
+  --border2: rgba(26,26,24,0.22);
+  --r: 12px;
+}
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(250,249,246,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:0.5px solid var(--border2);
+  padding:0 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+  height:56px;
+}
+.nav-logo { display:flex; align-items:center; gap:8px; text-decoration:none; }
+.nav-box { width:32px; height:32px; background:var(--ink); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+.nav-name { font-family:'DM Serif Display',serif; font-size:20px; color:var(--ink); letter-spacing:-.3px; }
+.nav-name span { color:var(--gold); }
+.nav-right { display:flex; align-items:center; gap:12px; }
+.nav-link { font-size:13px; color:var(--ink2); text-decoration:none; transition:color .15s; }
+.nav-link:hover { color:var(--ink); }
+.nav-cta { padding:7px 16px; background:var(--ink); color:#faf9f6; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; transition:background .15s; }
+.nav-cta:hover { background:#2d2d28; }
+
+/* ── HERO ── */
+.hero {
+  max-width:860px; margin:0 auto;
+  padding:5rem 1.5rem 4rem;
+  text-align:center;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--gold-lt); border:0.5px solid rgba(196,168,79,.4);
+  border-radius:100px; padding:5px 14px;
+  font-size:12px; font-weight:500; color:var(--gold-dk);
+  margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:.06em;
+}
+.hero h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  line-height:1.12; letter-spacing:-.02em;
+  color:var(--ink); margin-bottom:1.25rem;
+}
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero p {
+  font-size:clamp(15px,2vw,18px);
+  color:var(--ink2); line-height:1.65;
+  max-width:560px; margin:0 auto 2.5rem;
+  font-weight:300;
+}
+.hero-cta-row { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:3rem; }
+.cta-primary {
+  padding:14px 28px; background:var(--ink); color:#faf9f6;
+  border:none; border-radius:var(--r);
+  font-family:'DM Serif Display',serif; font-size:18px;
+  cursor:pointer; transition:all .2s; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.cta-primary:hover { background:#2d2d28; transform:translateY(-1px); }
+.cta-secondary {
+  padding:14px 24px; background:transparent; color:var(--ink2);
+  border:0.5px solid var(--border2); border-radius:var(--r);
+  font-family:'DM Sans',sans-serif; font-size:15px;
+  cursor:pointer; transition:all .2s; text-decoration:none;
+}
+.cta-secondary:hover { color:var(--ink); border-color:var(--ink); }
+.hero-proof {
+  display:flex; align-items:center; justify-content:center;
+  gap:20px; flex-wrap:wrap;
+  font-size:13px; color:var(--ink3);
+}
+.proof-item { display:flex; align-items:center; gap:6px; }
+.proof-dot { width:5px; height:5px; border-radius:50%; background:var(--bg3); }
+
+/* ── HOW IT WORKS ── */
+.how { max-width:860px; margin:0 auto; padding:3rem 1.5rem 4rem; }
+.section-label {
+  text-align:center; font-size:11px; font-weight:500;
+  color:var(--ink3); text-transform:uppercase; letter-spacing:.1em;
+  margin-bottom:1rem;
+}
+.section-title {
+  font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,3vw,2.4rem);
+  text-align:center; margin-bottom:3rem; color:var(--ink);
+}
+.steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.how-step {
+  background:#fff; border:0.5px solid var(--border2);
+  border-radius:var(--r); padding:1.5rem;
+  position:relative;
+}
+.how-num {
+  width:36px; height:36px; border-radius:50%;
+  background:var(--ink); color:#faf9f6;
+  font-family:'DM Serif Display',serif; font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:1rem;
+}
+.how-step h3 { font-size:15px; font-weight:500; margin-bottom:.5rem; }
+.how-step p { font-size:13px; color:var(--ink2); line-height:1.55; }
+
+/* ── PRICING ── */
+.pricing { max-width:680px; margin:0 auto; padding:2rem 1.5rem 5rem; text-align:center; }
+.price-card {
+  background:#fff; border:0.5px solid var(--border2);
+  border-radius:16px; padding:2.5rem;
+  position:relative; overflow:hidden;
+}
+.price-card::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-dk));
+}
+.price-badge {
+  display:inline-block; background:var(--gold-lt);
+  color:var(--gold-dk); font-size:11px; font-weight:500;
+  text-transform:uppercase; letter-spacing:.08em;
+  padding:4px 12px; border-radius:100px;
+  margin-bottom:1.25rem;
+}
+.price-amount {
+  font-family:'DM Serif Display',serif;
+  font-size:56px; color:var(--ink); line-height:1;
+  margin-bottom:.25rem;
+}
+.price-amount sup { font-size:24px; vertical-align:super; }
+.price-period { font-size:13px; color:var(--ink3); margin-bottom:2rem; }
+.price-features {
+  list-style:none; text-align:left;
+  display:flex; flex-direction:column; gap:10px;
+  margin-bottom:2rem;
+}
+.price-features li {
+  display:flex; align-items:center; gap:10px;
+  font-size:14px; color:var(--ink2);
+}
+.check {
+  width:20px; height:20px; border-radius:50%;
+  background:var(--green-lt); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.price-cta {
+  display:block; width:100%; padding:15px;
+  background:var(--ink); color:#faf9f6;
+  border:none; border-radius:var(--r);
+  font-family:'DM Serif Display',serif; font-size:20px;
+  cursor:pointer; text-decoration:none;
+  transition:all .2s; text-align:center;
+}
+.price-cta:hover { background:#2d2d28; transform:translateY(-1px); }
+.price-note { font-size:12px; color:var(--ink3); margin-top:1rem; }
+
+/* ── DIVIDER ── */
+.divider {
+  max-width:860px; margin:0 auto;
+  border:none; border-top:0.5px solid var(--border2);
+}
+
+/* ── APP SECTION ── */
+.app-section { max-width:860px; margin:0 auto; padding:4rem 1.5rem 2rem; }
+.app-section-label { text-align:center; font-size:11px; font-weight:500; color:var(--ink3); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.75rem; }
+.app-section-title { font-family:'DM Serif Display',serif; font-size:clamp(1.4rem,2.5vw,2rem); text-align:center; margin-bottom:.75rem; }
+.app-section-sub { text-align:center; font-size:14px; color:var(--ink2); margin-bottom:2.5rem; }
+
+/* ── STEPS ── */
+.stepbar { display:flex; border:0.5px solid var(--border2); border-radius:var(--r); overflow:hidden; background:var(--bg2); margin-bottom:2rem; }
+.step { flex:1; padding:11px 8px; font-size:12px; font-weight:500; color:var(--ink3); text-align:center; display:flex; align-items:center; justify-content:center; gap:6px; transition:all .2s; }
+.step.active { background:var(--ink); color:#faf9f6; }
+.step.done { color:var(--green); }
+.snum { width:18px; height:18px; border-radius:50%; background:var(--bg3); font-size:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step.active .snum { background:rgba(255,255,255,.15); color:#fff; }
+.step.done .snum { background:var(--green-lt); color:var(--green); }
+
+/* ── PANELS ── */
+.panel { display:none; }
+.panel.active { display:block; animation:up .3s ease; }
+@keyframes up { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── CARDS ── */
+.card { background:#fff; border:0.5px solid var(--border2); border-radius:var(--r); padding:1.5rem; margin-bottom:1rem; }
+.card-title { font-family:'DM Serif Display',serif; font-size:17px; margin-bottom:1.25rem; padding-bottom:.75rem; border-bottom:0.5px solid var(--border); display:flex; align-items:center; gap:10px; }
+.cicon { width:26px; height:26px; background:var(--gold-lt); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+
+/* ── FORM ── */
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.row.one { grid-template-columns:1fr; }
+.row.three { grid-template-columns:1fr 1fr 1fr; }
+.field { display:flex; flex-direction:column; gap:5px; }
+label { font-size:11px; font-weight:500; color:var(--ink2); text-transform:uppercase; letter-spacing:.07em; }
+input,select,textarea { font-family:'DM Sans',sans-serif; font-size:14px; color:var(--ink); background:var(--bg); border:0.5px solid var(--border2); border-radius:8px; padding:9px 12px; outline:none; width:100%; transition:border-color .15s,background .15s; }
+input:focus,select:focus,textarea:focus { border-color:var(--gold); background:#fff; }
+textarea { resize:vertical; min-height:80px; line-height:1.55; }
+.hint { font-size:11px; color:var(--ink3); margin-top:3px; }
+
+/* ── TONE ── */
+.tones { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.tone { padding:10px 6px; border:0.5px solid var(--border2); border-radius:8px; background:var(--bg); font-family:'DM Sans',sans-serif; font-size:12px; color:var(--ink2); cursor:pointer; text-align:center; transition:all .15s; line-height:1.3; }
+.tone:hover { border-color:var(--gold); color:var(--ink); }
+.tone.on { background:var(--ink); border-color:var(--ink); color:#faf9f6; }
+.tone em { display:block; font-style:normal; font-size:18px; margin-bottom:4px; }
+
+/* ── BUTTONS ── */
+.btn { width:100%; padding:14px; background:var(--ink); color:#faf9f6; border:none; border-radius:var(--r); font-family:'DM Serif Display',serif; font-size:18px; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:1rem; }
+.btn:hover:not(:disabled) { background:#2d2d28; transform:translateY(-1px); }
+.btn:active:not(:disabled) { transform:translateY(0); }
+.btn:disabled { background:var(--ink3); cursor:not-allowed; }
+.btn-back { background:none; border:0.5px solid var(--border2); border-radius:8px; padding:9px 18px; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--ink2); cursor:pointer; transition:all .15s; display:inline-flex; align-items:center; gap:6px; }
+.btn-back:hover { color:var(--ink); border-color:var(--ink); }
+.brow { display:flex; gap:10px; margin-top:1rem; }
+
+/* ── ERROR ── */
+.err { background:var(--red-lt); border:0.5px solid rgba(192,57,43,.25); border-radius:var(--r); padding:1rem 1.25rem; font-size:13px; color:var(--red); margin-top:1rem; display:none; line-height:1.5; }
+.err.show { display:block; }
+
+/* ── LOADING ── */
+.loading { text-align:center; padding:4rem 1.5rem; }
+.spinner { width:42px; height:42px; border:2px solid var(--bg3); border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite; margin:0 auto 1.5rem; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.loading h2 { font-family:'DM Serif Display',serif; font-size:22px; margin-bottom:.4rem; }
+.loading p { font-size:13px; color:var(--ink3); margin-bottom:2rem; }
+.lsteps { display:inline-flex; flex-direction:column; gap:10px; text-align:left; }
+.lstep { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink3); transition:color .4s; }
+.lstep.lit { color:var(--ink); }
+.ldot { width:8px; height:8px; border-radius:50%; background:var(--bg3); flex-shrink:0; transition:background .4s; }
+.lstep.lit .ldot { background:var(--gold); }
+
+/* ── OUTPUT ── */
+.output { background:#fff; border:0.5px solid var(--border2); border-radius:var(--r); overflow:hidden; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:0.5px solid var(--border); background:var(--bg2); flex-wrap:wrap; gap:8px; }
+.tlabel { font-size:12px; font-weight:500; color:var(--ink2); text-transform:uppercase; letter-spacing:.06em; }
+.tactions { display:flex; gap:6px; flex-wrap:wrap; }
+.abtn { padding:6px 12px; border:0.5px solid var(--border2); border-radius:6px; background:#fff; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink2); cursor:pointer; transition:all .15s; display:inline-flex; align-items:center; gap:5px; }
+.abtn:hover { background:var(--ink); color:#fff; border-color:var(--ink); }
+.abtn.g { background:var(--green); color:#fff; border-color:var(--green); }
+.abtn.g:hover { background:#1f4d38; }
+.proposal { padding:2rem 2.5rem; font-size:14.5px; line-height:1.85; color:var(--ink); white-space:pre-wrap; min-height:320px; outline:none; }
+.proposal:focus { background:#fffef8; }
+.qbar { padding:12px 16px; border-top:0.5px solid var(--border); background:var(--green-lt); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.qlabel { font-size:12px; font-weight:500; color:var(--green); display:flex; align-items:center; gap:6px; }
+.qdots { display:flex; gap:4px; }
+.qdot { width:8px; height:8px; border-radius:50%; background:var(--green); opacity:.2; }
+.qdot.on { opacity:1; }
+
+/* ── UPSELL ── */
+.upsell { margin-top:1rem; padding:14px 18px; background:var(--gold-lt); border:0.5px solid rgba(196,168,79,.35); border-radius:var(--r); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.upsell-text { font-size:13px; color:var(--ink2); line-height:1.4; }
+.upsell-text strong { color:var(--ink); display:block; margin-bottom:2px; }
+.upsell-cta { padding:8px 18px; background:var(--gold); color:#fff; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; transition:background .15s; text-decoration:none; display:inline-block; }
+.upsell-cta:hover { background:var(--gold-dk); }
+
+/* ── FOOTER ── */
+footer { text-align:center; padding:3rem 1.5rem; border-top:0.5px solid var(--border2); font-size:12px; color:var(--ink3); margin-top:4rem; }
+footer a { color:var(--ink3); text-decoration:none; }
+footer a:hover { color:var(--ink); }
+
+/* ── EMAIL MODAL ── */
+.modal-overlay {
+  position:fixed; inset:0; z-index:1000;
+  background:rgba(26,26,24,0.6); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:1.5rem;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.modal-overlay.show { opacity:1; pointer-events:all; }
+.modal {
+  background:#fff; border-radius:16px; border:0.5px solid var(--border2);
+  padding:2.5rem 2rem; max-width:420px; width:100%; text-align:center;
+  transform:translateY(16px); transition:transform .25s;
+}
+.modal-overlay.show .modal { transform:translateY(0); }
+.modal-icon { font-size:36px; margin-bottom:1rem; }
+.modal h2 { font-family:'DM Serif Display',serif; font-size:22px; margin-bottom:.5rem; }
+.modal p { font-size:14px; color:var(--ink2); line-height:1.55; margin-bottom:1.5rem; }
+.modal input[type="email"] {
+  width:100%; padding:11px 14px; border:0.5px solid var(--border2); border-radius:8px;
+  font-family:'DM Sans',sans-serif; font-size:15px; color:var(--ink); background:var(--bg);
+  margin-bottom:10px; outline:none; transition:border-color .15s;
+}
+.modal input[type="email"]:focus { border-color:var(--gold); background:#fff; }
+.modal-btn {
+  width:100%; padding:13px; background:var(--ink); color:#faf9f6; border:none;
+  border-radius:10px; font-family:'DM Serif Display',serif; font-size:18px;
+  cursor:pointer; transition:all .2s; margin-bottom:10px;
+}
+.modal-btn:hover { background:#2d2d28; }
+.modal-skip { font-size:12px; color:var(--ink3); cursor:pointer; text-decoration:underline; }
+.modal-skip:hover { color:var(--ink2); }
+.modal-note { font-size:11px; color:var(--ink3); margin-top:.75rem; }
+
+/* ── PAYWALL ── */
+.paywall-overlay {
+  position:fixed; inset:0; z-index:1000;
+  background:rgba(26,26,24,0.6); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:1.5rem;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.paywall-overlay.show { opacity:1; pointer-events:all; }
+.paywall {
+  background:#fff; border-radius:16px; border:0.5px solid var(--border2);
+  padding:2.5rem 2rem; max-width:420px; width:100%; text-align:center;
+  transform:translateY(16px); transition:transform .25s;
+  position:relative; overflow:hidden;
+}
+.paywall::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-dk)); }
+.paywall-overlay.show .paywall { transform:translateY(0); }
+.paywall-badge { display:inline-block; background:var(--gold-lt); color:var(--gold-dk); font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; padding:4px 12px; border-radius:100px; margin-bottom:1rem; }
+.paywall h2 { font-family:'DM Serif Display',serif; font-size:24px; margin-bottom:.5rem; }
+.paywall p { font-size:14px; color:var(--ink2); line-height:1.55; margin-bottom:1.5rem; }
+.paywall-price { font-family:'DM Serif Display',serif; font-size:48px; color:var(--ink); line-height:1; margin-bottom:.25rem; }
+.paywall-price sup { font-size:22px; vertical-align:super; }
+.paywall-period { font-size:13px; color:var(--ink3); margin-bottom:1.5rem; }
+.paywall-features { list-style:none; text-align:left; margin-bottom:1.5rem; display:flex; flex-direction:column; gap:8px; }
+.paywall-features li { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); }
+.pcheck { width:18px; height:18px; border-radius:50%; background:var(--green-lt); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.paywall-cta { display:block; width:100%; padding:14px; background:var(--ink); color:#faf9f6; border:none; border-radius:10px; font-family:'DM Serif Display',serif; font-size:20px; cursor:pointer; text-decoration:none; text-align:center; transition:all .2s; margin-bottom:.75rem; }
+.paywall-cta:hover { background:#2d2d28; transform:translateY(-1px); }
+.paywall-note { font-size:12px; color:var(--ink3); }
+
+/* ── FREE COUNTER ── */
+.free-counter { display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 16px; background:var(--gold-lt); border:0.5px solid rgba(196,168,79,.35); border-radius:100px; font-size:13px; color:var(--gold-dk); font-weight:500; margin-bottom:1.25rem; width:fit-content; margin-left:auto; margin-right:auto; }
+.counter-dots { display:flex; gap:4px; }
+.cdot { width:10px; height:10px; border-radius:50%; background:var(--gold); }
+.cdot.empty { background:var(--bg3); }
+
+/* ── ESIGN MODAL ── */
+.esign-overlay {
+  position:fixed; inset:0; z-index:1000;
+  background:rgba(26,26,24,0.7); backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center; padding:1rem;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.esign-overlay.show { opacity:1; pointer-events:all; }
+.esign-modal {
+  background:#fff; border-radius:16px; border:0.5px solid var(--border2);
+  width:100%; max-width:560px; max-height:92vh; overflow-y:auto;
+  transform:translateY(16px); transition:transform .25s; position:relative;
+}
+.esign-overlay.show .esign-modal { transform:translateY(0); }
+.esign-header {
+  padding:1.5rem 1.75rem 1rem;
+  border-bottom:0.5px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.esign-header h2 { font-family:'DM Serif Display',serif; font-size:20px; }
+.esign-close { background:none; border:none; font-size:20px; color:var(--ink3); cursor:pointer; padding:4px; line-height:1; }
+.esign-close:hover { color:var(--ink); }
+.esign-body { padding:1.25rem 1.75rem; }
+.esign-section { margin-bottom:1.25rem; }
+.esign-label { font-size:11px; font-weight:500; color:var(--ink2); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px; display:block; }
+.esign-input { width:100%; padding:9px 12px; border:0.5px solid var(--border2); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--ink); background:var(--bg); outline:none; transition:border-color .15s; }
+.esign-input:focus { border-color:var(--gold); background:#fff; }
+.esign-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.sig-wrap {
+  border:0.5px solid var(--border2); border-radius:8px;
+  background:var(--bg); position:relative; overflow:hidden;
+}
+.sig-wrap canvas { display:block; width:100%; height:160px; cursor:crosshair; touch-action:none; }
+.sig-actions { display:flex; gap:8px; margin-top:8px; }
+.sig-clear { padding:6px 14px; border:0.5px solid var(--border2); border-radius:6px; background:#fff; font-family:'DM Sans',sans-serif; font-size:12px; color:var(--ink2); cursor:pointer; transition:all .15s; }
+.sig-clear:hover { border-color:var(--red); color:var(--red); }
+.sig-hint { font-size:11px; color:var(--ink3); margin-top:4px; }
+.esign-legal {
+  background:var(--bg2); border-radius:8px; padding:.75rem 1rem;
+  font-size:11px; color:var(--ink3); line-height:1.55; margin-bottom:1rem;
+}
+.esign-legal strong { color:var(--ink2); }
+.esign-submit {
+  width:100%; padding:13px; background:var(--green); color:#fff; border:none;
+  border-radius:10px; font-family:'DM Serif Display',serif; font-size:18px;
+  cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.esign-submit:hover { background:#1f4d38; transform:translateY(-1px); }
+.esign-submit:disabled { background:var(--ink3); cursor:not-allowed; transform:none; }
+
+/* Signed badge */
+.signed-badge {
+  display:none; align-items:center; gap:8px; padding:10px 16px;
+  background:var(--green-lt); border-top:0.5px solid rgba(45,106,79,.2);
+  font-size:13px; color:var(--green); font-weight:500;
+}
+.signed-badge.show { display:flex; }
+
+@media(max-width:640px){
+  .steps-grid { grid-template-columns:1fr; }
+  .row,.row.three { grid-template-columns:1fr; }
+  .tones { grid-template-columns:repeat(2,1fr); }
+  .proposal { padding:1.25rem; }
+  nav { padding:0 1rem; }
+  .hero { padding:3rem 1.25rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-box">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect x="2" y="2" width="14" height="2.2" rx="1.1" fill="#faf9f6"/>
+        <rect x="2" y="6" width="9" height="1.8" rx=".9" fill="rgba(250,249,246,0.55)"/>
+        <rect x="2" y="9" width="11" height="1.8" rx=".9" fill="rgba(250,249,246,0.55)"/>
+        <rect x="2" y="12" width="7" height="1.8" rx=".9" fill="rgba(250,249,246,0.55)"/>
+        <circle cx="13.5" cy="13.5" r="3.5" fill="#c4a84f"/>
+        <path d="M12 13.5l1.2 1.2 2.2-2.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="nav-name">Propos<span>ly</span></div>
+  </a>
+  <div class="nav-right">
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#app" class="nav-cta">Try free →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ AI-powered proposals</div>
+  <h1>Write proposals that<br><em>actually win clients</em></h1>
+  <p>Stop spending hours on proposals that go nowhere. Fill in your project details and Proposly writes a polished, ready-to-send proposal in 60 seconds.</p>
+  <div class="hero-cta-row">
+    <a href="#app" class="cta-primary">✦ Write my proposal free</a>
+    <a href="#how" class="cta-secondary">See how it works</a>
+  </div>
+  <div class="hero-proof">
+    <div class="proof-item">✓ No account needed</div>
+    <div class="proof-dot"></div>
+    <div class="proof-item">✓ Proposal ready in 60 seconds</div>
+    <div class="proof-dot"></div>
+    <div class="proof-item">✓ PDF export & e-sign included</div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Four steps from brief to signed deal</div>
+  <div class="steps-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <h3>Tell us about you</h3>
+      <p>Your name, role, experience, and tone — professional, friendly, bold, or minimal.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <h3>Describe the project</h3>
+      <p>Client name, their problem, your deliverables, price, and timeline. Two minutes tops.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <h3>Get your proposal</h3>
+      <p>Claude writes a complete, polished proposal. Edit it inline, regenerate, or download as PDF.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <h3>Sign & send</h3>
+      <p>Draw your signature, enter the client's name, and download a signed PDF with full audit trail.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Simple pricing</div>
+  <div class="section-title">One plan, everything included</div>
+  <div class="price-card">
+    <div class="price-badge">Proposly Pro</div>
+    <div class="price-amount"><sup>$</sup>9</div>
+    <div class="price-period">per month — cancel anytime</div>
+    <ul class="price-features">
+      <li>
+        <div class="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        Unlimited proposal generations
+      </li>
+      <li>
+        <div class="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        4 tone styles — professional, friendly, bold, minimal
+      </li>
+      <li>
+        <div class="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        Download as a branded, formatted PDF
+      </li>
+      <li>
+        <div class="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        Edit inline, copy to clipboard, regenerate anytime
+      </li>
+      <li>
+        <div class="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        E-sign & client tracking — coming next
+      </li>
+    </ul>
+    <a href="https://buy.stripe.com/bJe9AT2vlaxVcXU1T52B200" target="_blank" class="price-cta">Get Proposly Pro →</a>
+    <div class="price-note">Prefer to try first? The tool below is free to use.</div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- APP -->
+<section class="app-section" id="app">
+  <div class="app-section-label">The tool</div>
+  <div class="app-section-title">Generate your proposal now</div>
+  <div class="app-section-sub">Free to try — 2 proposals on us, then $9/month for unlimited.</div>
+  <div class="free-counter" id="free-counter">
+    <div class="counter-dots" id="counter-dots"></div>
+    <span id="counter-text">2 free proposals remaining</span>
+  </div>
+
+  <div class="stepbar">
+    <div class="step active" id="s1"><span class="snum">1</span> Your details</div>
+    <div class="step" id="s2"><span class="snum">2</span> The project</div>
+    <div class="step" id="s3"><span class="snum">3</span> Your proposal</div>
+  </div>
+
+  <!-- Panel 1 -->
+  <div class="panel active" id="p1">
+    <div class="card">
+      <div class="card-title"><div class="cicon">🏢</div>About you</div>
+      <div class="row">
+        <div class="field"><label>Your full name *</label><input id="name" placeholder="Alex Johnson" /></div>
+        <div class="field"><label>Business / brand</label><input id="biz" placeholder="Johnson Creative Co." /></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>What do you do? *</label>
+          <select id="role">
+            <option value="">Select your role…</option>
+            <option>Freelance Designer</option>
+            <option>Web Developer</option>
+            <option>Marketing Consultant</option>
+            <option>Copywriter / Content Writer</option>
+            <option>Social Media Manager</option>
+            <option>Photographer / Videographer</option>
+            <option>Brand Strategist</option>
+            <option>SEO / PPC Specialist</option>
+            <option>Business Consultant</option>
+            <option>Virtual Assistant</option>
+            <option>Software Developer</option>
+            <option>UX / Product Designer</option>
+            <option>Video Editor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Years of experience</label>
+          <select id="exp">
+            <option value="">Select…</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+      </div>
+      <div class="row one">
+        <div class="field">
+          <label>One-line value prop (optional)</label>
+          <input id="value" placeholder="I help e-commerce brands grow revenue through conversion-focused design" />
+          <span class="hint">Helps write a stronger opening line.</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="cicon">🎭</div>Tone of voice</div>
+      <div class="tones">
+        <button class="tone on" data-tone="Professional & polished"><em>🤝</em>Professional</button>
+        <button class="tone" data-tone="Warm & conversational"><em>😊</em>Friendly</button>
+        <button class="tone" data-tone="Bold & direct — results focused, no fluff"><em>🔥</em>Bold</button>
+        <button class="tone" data-tone="Minimalist & precise — short sentences, no filler"><em>✦</em>Minimal</button>
+      </div>
+    </div>
+    <button class="btn" onclick="goTo(2)">Continue → Project details</button>
+  </div>
+
+  <!-- Panel 2 -->
+  <div class="panel" id="p2">
+    <div class="card">
+      <div class="card-title"><div class="cicon">👤</div>About the client</div>
+      <div class="row">
+        <div class="field"><label>Client name / company *</label><input id="client" placeholder="Riverside Bakery" /></div>
+        <div class="field"><label>Their industry</label><input id="industry" placeholder="Food & beverage, SaaS, real estate…" /></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="cicon">📋</div>The project</div>
+      <div class="row one">
+        <div class="field"><label>Project type *</label><input id="ptype" placeholder="Brand identity redesign, website build, 3-month social media management…" /></div>
+      </div>
+      <div class="row one">
+        <div class="field"><label>Client's problem or goal *</label><textarea id="need" placeholder="They're launching a new product line and need a refreshed brand. Their current logo feels dated…"></textarea></div>
+      </div>
+      <div class="row one">
+        <div class="field"><label>Key deliverables you'll provide *</label><textarea id="deliverables" placeholder="New logo suite (3 variations), brand guidelines PDF, 3 landing page designs…"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="cicon">💰</div>Pricing & timeline</div>
+      <div class="row three">
+        <div class="field"><label>Project fee</label><input id="price" placeholder="$2,500" /></div>
+        <div class="field"><label>Timeline</label><input id="timeline" placeholder="3 weeks" /></div>
+        <div class="field">
+          <label>Payment terms</label>
+          <select id="payment">
+            <option>50% upfront, 50% on delivery</option>
+            <option>100% upfront</option>
+            <option>3 equal milestones</option>
+            <option>Monthly retainer</option>
+            <option>Net 30 on completion</option>
+          </select>
+        </div>
+      </div>
+      <div class="row one">
+        <div class="field">
+          <label>Revision rounds</label>
+          <select id="revisions">
+            <option value="">Not specified</option>
+            <option>1 round of revisions</option>
+            <option>2 rounds of revisions</option>
+            <option>3 rounds of revisions</option>
+            <option>Unlimited revisions</option>
+          </select>
+        </div>
+      </div>
+      <div class="row one">
+        <div class="field"><label>Anything else? (optional)</label><textarea id="extra" placeholder="We've worked together before… Emphasise my track record… Include a what's not covered section…" style="min-height:60px"></textarea></div>
+      </div>
+    </div>
+    <div class="brow">
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+      <button class="btn" style="flex:1;margin-top:0" onclick="generate()">✦ Generate my proposal</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- Panel 3 -->
+  <div class="panel" id="p3">
+    <div id="loading" class="loading" style="display:none">
+      <div class="spinner"></div>
+      <h2>Writing your proposal…</h2>
+      <p>Claude is crafting something clients actually read</p>
+      <div class="lsteps">
+        <div class="lstep" id="l1"><div class="ldot"></div>Reading the client brief</div>
+        <div class="lstep" id="l2"><div class="ldot"></div>Building the narrative</div>
+        <div class="lstep" id="l3"><div class="ldot"></div>Writing deliverables & pricing</div>
+        <div class="lstep" id="l4"><div class="ldot"></div>Polishing the close</div>
+      </div>
+    </div>
+    <div id="result" style="display:none">
+      <div class="output">
+        <div class="toolbar">
+          <div class="tlabel">Your proposal — click to edit</div>
+          <div class="tactions">
+            <button class="abtn" onclick="copy()">⎘ Copy</button>
+            <button class="abtn" onclick="generate()">↻ Regenerate</button>
+            <button class="abtn" onclick="downloadPDF()">↓ PDF</button>
+            <button class="abtn g" onclick="showEsign()">✍ Send for Signature</button>
+          </div>
+        </div>
+        <div class="proposal" id="text" contenteditable="true" spellcheck="true"></div>
+        <div class="qbar">
+          <div class="qlabel">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2d6a4f" stroke-width="1.2"/><path d="M4.5 7l2 2 3-3" stroke="#2d6a4f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Proposal quality
+          </div>
+          <div class="qdots" id="dots"></div>
+        </div>
+        <div class="signed-badge" id="signed-badge">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#2d6a4f"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Signed by <span id="signed-name-display"></span> · <span id="signed-time-display"></span>
+        </div>
+      </div>
+      <div class="upsell">
+        <div class="upsell-text">
+          <strong>Loved it? Unlock unlimited proposals + PDF & e-sign.</strong>
+          Proposly Pro — $9/month, cancel anytime
+        </div>
+        <a href="https://buy.stripe.com/bJe9AT2vlaxVcXU1T52B200" target="_blank" class="upsell-cta">Get Pro →</a>
+      </div>
+      <div class="brow" style="margin-top:1rem">
+        <button class="btn-back" onclick="reset()">← New proposal</button>
+        <button class="btn-back" onclick="goTo(2)">← Edit details</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ESIGN MODAL -->
+<div class="esign-overlay" id="esign-overlay">
+  <div class="esign-modal">
+    <div class="esign-header">
+      <h2>✍ Send for Signature</h2>
+      <button class="esign-close" onclick="hideEsign()">✕</button>
+    </div>
+    <div class="esign-body">
+
+      <div class="esign-section">
+        <span class="esign-label">Client details</span>
+        <div class="esign-row" style="margin-bottom:8px;">
+          <input class="esign-input" id="es-client-name" placeholder="Client full name" />
+          <input class="esign-input" id="es-client-email" placeholder="Client email address" type="email" />
+        </div>
+      </div>
+
+      <div class="esign-section">
+        <span class="esign-label">Your signature</span>
+        <div class="sig-wrap">
+          <canvas id="sig-canvas"></canvas>
+        </div>
+        <div class="sig-actions">
+          <button class="sig-clear" onclick="clearSig()">✕ Clear signature</button>
+          <span class="sig-hint">Draw your signature above with mouse or finger</span>
+        </div>
+      </div>
+
+      <div class="esign-section">
+        <span class="esign-label">Your name (typed)</span>
+        <input class="esign-input" id="es-your-name" placeholder="Your full legal name" />
+      </div>
+
+      <div class="esign-legal">
+        <strong>Electronic Signature Agreement:</strong> By clicking "Sign & Download", you agree that your electronic signature is legally binding and equivalent to a handwritten signature under the U.S. ESIGN Act and applicable electronic signature laws. This document will be timestamped and your IP address recorded as part of the audit trail.
+      </div>
+
+      <button class="esign-submit" id="esign-submit-btn" onclick="signAndDownload()">
+        ✍ Sign & Download Signed PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<!-- EMAIL CAPTURE MODAL -->
+<div class="modal-overlay" id="email-modal">
+  <div class="modal">
+    <div class="modal-icon">✉️</div>
+    <h2>Where should we send your proposal tips?</h2>
+    <p>Enter your email to generate your proposal. We'll also send you tips on winning more clients. No spam, ever.</p>
+    <input type="email" id="email-input" placeholder="you@example.com" />
+    <button class="modal-btn" onclick="submitEmail()">Generate my proposal →</button>
+    <div class="modal-skip" onclick="skipEmail()">Skip, generate without saving</div>
+    <div class="modal-note">🔒 We never share your email. Unsubscribe anytime.</div>
+  </div>
+</div>
+
+<!-- PAYWALL MODAL -->
+<div class="paywall-overlay" id="paywall-modal">
+  <div class="paywall">
+    <div class="paywall-badge">✦ Free limit reached</div>
+    <h2>You've used your 2 free proposals</h2>
+    <p>Upgrade to Proposly Pro for unlimited proposals and keep winning clients.</p>
+    <div class="paywall-price"><sup>$</sup>9</div>
+    <div class="paywall-period">per month — cancel anytime</div>
+    <ul class="paywall-features">
+      <li><div class="pcheck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Unlimited proposal generations</li>
+      <li><div class="pcheck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>All 4 tone styles</li>
+      <li><div class="pcheck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Download as branded PDF</li>
+      <li><div class="pcheck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Edit, copy & regenerate anytime</li>
+      <li><div class="pcheck"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#2d6a4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>E-sign & client tracking coming next</li>
+    </ul>
+    <a href="https://buy.stripe.com/bJe9AT2vlaxVcXU1T52B200" target="_blank" class="paywall-cta">Get Proposly Pro →</a>
+    <div class="paywall-note">Secure payment via Stripe · Cancel anytime</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Proposly · <a href="mailto:hello@getproposly.com">hello@getproposly.com</a> · Built for freelancers who hate writing proposals</p>
+</footer>
+
+<script>
+const STRIPE = 'https://buy.stripe.com/bJe9AT2vlaxVcXU1T52B200';
+const FREE_LIMIT = 2;
+
+let tone = 'Professional & polished';
+let last = null;
+let pendingGenerate = false;
+
+/* ── Usage tracking (localStorage) ── */
+function getUsage() { return parseInt(localStorage.getItem('proposly_usage')||'0'); }
+function incUsage() { localStorage.setItem('proposly_usage', getUsage()+1); }
+function isProUser() { return localStorage.getItem('proposly_pro')==='true'; }
+function getEmail() { return localStorage.getItem('proposly_email')||''; }
+
+function updateCounter() {
+  const used = getUsage();
+  const remaining = Math.max(0, FREE_LIMIT - used);
+  const el = document.getElementById('free-counter');
+  const dots = document.getElementById('counter-dots');
+  const text = document.getElementById('counter-text');
+  if(isProUser()){ el.style.display='none'; return; }
+  dots.innerHTML='';
+  for(let i=0;i<FREE_LIMIT;i++){
+    const d=document.createElement('div');
+    d.className='cdot'+(i>=remaining?' empty':'');
+    dots.appendChild(d);
+  }
+  if(remaining===0){
+    text.textContent='Free limit reached — upgrade for unlimited';
+    el.style.background='var(--red-lt)';
+    el.style.color='var(--red)';
+    el.style.borderColor='rgba(192,57,43,.25)';
+    dots.querySelectorAll('.cdot').forEach(d=>{ d.style.background='var(--red)'; d.style.opacity='.3'; });
+  } else {
+    text.textContent=remaining+' free proposal'+(remaining===1?'':'s')+' remaining';
+  }
+}
+
+/* ── Tone ── */
+document.querySelectorAll('.tone').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tone').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tone = b.dataset.tone;
+  });
+});
+
+/* ── Navigation ── */
+function goTo(n) {
+  document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===n-1));
+  document.querySelectorAll('.step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if(i<n-1) s.classList.add('done');
+    if(i===n-1) s.classList.add('active');
+  });
+  document.getElementById('app').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function v(id){ return document.getElementById(id).value.trim(); }
+function showErr(msg){ const e=document.getElementById('err'); e.innerHTML=msg; e.classList.add('show'); }
+function clearErr(){ document.getElementById('err').classList.remove('show'); }
+
+/* ── Email modal ── */
+function showEmailModal() {
+  document.getElementById('email-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('email-input').focus(), 300);
+}
+function hideEmailModal() { document.getElementById('email-modal').classList.remove('show'); }
+
+function submitEmail() {
+  const email = document.getElementById('email-input').value.trim();
+  if(email && /\S+@\S+\.\S+/.test(email)){
+    localStorage.setItem('proposly_email', email);
+  }
+  hideEmailModal();
+  runGenerate();
+}
+
+function skipEmail() {
+  localStorage.setItem('proposly_email', 'skipped');
+  hideEmailModal();
+  runGenerate();
+}
+
+/* ── Paywall ── */
+function showPaywall() { document.getElementById('paywall-modal').classList.add('show'); }
+
+/* ── Generate entry point ── */
+async function generate() {
+  clearErr();
+
+  const d = {
+    name:v('name'), biz:v('biz'), role:v('role'), exp:v('exp'), value:v('value'),
+    client:v('client'), industry:v('industry'), ptype:v('ptype'),
+    need:v('need'), deliverables:v('deliverables'),
+    price:v('price'), timeline:v('timeline'), payment:v('payment'),
+    revisions:v('revisions'), extra:v('extra'), tone
+  };
+
+  const missing=[];
+  if(!d.name) missing.push('your name');
+  if(!d.role) missing.push('your role');
+  if(!d.client) missing.push('client name');
+  if(!d.ptype) missing.push('project type');
+  if(!d.need) missing.push("client's problem or goal");
+  if(!d.deliverables) missing.push('deliverables');
+  if(missing.length){ showErr('Please fill in: <strong>'+missing.join(', ')+'</strong>'); return; }
+
+  last = d;
+
+  /* Check paywall */
+  if(!isProUser() && getUsage() >= FREE_LIMIT){ showPaywall(); return; }
+
+  /* Check email captured */
+  if(!getEmail()){ showEmailModal(); return; }
+
+  runGenerate();
+}
+
+async function runGenerate() {
+  if(!last) return;
+  const d = last;
+
+  goTo(3);
+  document.getElementById('loading').style.display='block';
+  document.getElementById('result').style.display='none';
+
+  const ids=['l1','l2','l3','l4'];
+  let i=0;
+  const t=setInterval(()=>{ if(i<ids.length) document.getElementById(ids[i++]).classList.add('lit'); },800);
+
+  const prompt=`You are an expert freelance proposal writer. Write a compelling project proposal.
+
+FREELANCER:
+Name: ${d.name}
+Business: ${d.biz||'Independent'}
+Role: ${d.role}
+Experience: ${d.exp||'Not specified'}
+Value proposition: ${d.value||'Not specified'}
+Tone: ${d.tone}
+
+CLIENT:
+Name/Company: ${d.client}
+Industry: ${d.industry||'Not specified'}
+
+PROJECT:
+Type: ${d.ptype}
+Client problem/goal: ${d.need}
+Deliverables: ${d.deliverables}
+Fee: ${d.price||'To be discussed'}
+Timeline: ${d.timeline||'To be discussed'}
+Payment: ${d.payment}
+Revisions: ${d.revisions||'Not specified'}
+Extra notes: ${d.extra||'None'}
+
+Write a complete ready-to-send proposal with these sections (plain text only, no markdown symbols like ** or ##):
+
+Subject line
+Opening (warm, specific, shows you listened)
+The Challenge (reframe their problem compellingly)
+The Approach (your methodology)
+What You Will Receive (clear deliverables list)
+Investment (pricing, timeline, payment stated confidently)
+Why Me (one tight paragraph on credibility)
+Next Steps (3 steps max)
+Sign-off
+
+Rules:
+- Tone: ${d.tone}
+- NO placeholder text like [YOUR NAME] — use actual values
+- NO markdown symbols — plain text only
+- Use ${d.client} name naturally 1-2 times
+- Keep under 550 words — punchy not padded
+- Sign off from ${d.name}${d.biz?', '+d.biz:''}`;
+
+  try {
+    const res=await fetch('/api/generate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:[{role:'user',content:prompt}]})
+    });
+
+    clearInterval(t);
+    ids.forEach(id=>document.getElementById(id).classList.add('lit'));
+
+    if(!res.ok){
+      const err=await res.json().catch(()=>({}));
+      throw new Error(err.error?.message||'Server error '+res.status);
+    }
+
+    const data=await res.json();
+    const text=(data.content||[]).map(c=>c.text||'').join('').trim();
+    if(!text) throw new Error('Empty response — please try again.');
+
+    /* Count usage */
+    if(!isProUser()) { incUsage(); updateCounter(); }
+
+    document.getElementById('loading').style.display='none';
+    document.getElementById('result').style.display='block';
+    document.getElementById('text').textContent=text;
+
+    /* Quality score */
+    const wc=text.split(/\s+/).length;
+    const score=Math.min(5,2+(d.price?1:0)+(d.timeline?1:0)+(d.value?1:0)+(wc>200?1:0));
+    const dotsEl=document.getElementById('dots');
+    dotsEl.innerHTML='';
+    for(let j=0;j<5;j++){
+      const dot=document.createElement('div');
+      dot.className='qdot'+(j<score?' on':'');
+      dotsEl.appendChild(dot);
+    }
+
+  } catch(err) {
+    clearInterval(t);
+    goTo(2);
+    showErr('<strong>Error:</strong> '+err.message);
+  }
+}
+
+function copy(){
+  const text=document.getElementById('text').innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    const b=event.currentTarget;
+    const orig=b.innerHTML;
+    b.innerHTML='✓ Copied!';
+    setTimeout(()=>b.innerHTML=orig,2000);
+  });
+}
+
+function dl(){
+  const text=document.getElementById('text').innerText;
+  const name=last?.client||'client';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download=`Proposal - ${name}.txt`;
+  a.click();
+}
+
+function reset(){
+  document.querySelectorAll('input[type="text"],input[type="email"],textarea').forEach(el=>el.value='');
+  document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+  document.querySelectorAll('.tone').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[data-tone="Professional & polished"]').classList.add('on');
+  tone='Professional & polished';
+  last=null;
+  goTo(1);
+}
+
+/* ── Init ── */
+updateCounter();
+
+/* ── E-SIGN ── */
+let sigCanvas, sigCtx, isSigning = false, hasSig = false, signatureData = null;
+
+function showEsign() {
+  document.getElementById('esign-overlay').classList.add('show');
+  // Pre-fill names if we have them
+  if(last?.name) document.getElementById('es-your-name').value = last.name;
+  if(last?.client) document.getElementById('es-client-name').value = last.client;
+  initSigPad();
+}
+
+function hideEsign() {
+  document.getElementById('esign-overlay').classList.remove('show');
+}
+
+function initSigPad() {
+  sigCanvas = document.getElementById('sig-canvas');
+  sigCtx = sigCanvas.getContext('2d');
+
+  // Set actual pixel dimensions
+  const rect = sigCanvas.getBoundingClientRect();
+  sigCanvas.width = rect.width * window.devicePixelRatio || 500;
+  sigCanvas.height = 160 * window.devicePixelRatio || 160;
+  sigCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+
+  sigCtx.strokeStyle = '#1a1a18';
+  sigCtx.lineWidth = 2.5;
+  sigCtx.lineCap = 'round';
+  sigCtx.lineJoin = 'round';
+
+  // Clear listeners by replacing canvas
+  const newCanvas = sigCanvas.cloneNode(true);
+  sigCanvas.parentNode.replaceChild(newCanvas, sigCanvas);
+  sigCanvas = newCanvas;
+  sigCtx = sigCanvas.getContext('2d');
+  sigCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+  sigCtx.strokeStyle = '#1a1a18';
+  sigCtx.lineWidth = 2.5;
+  sigCtx.lineCap = 'round';
+  sigCtx.lineJoin = 'round';
+  hasSig = false;
+
+  function getPos(e) {
+    const r = sigCanvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - r.left, y: src.clientY - r.top };
+  }
+
+  sigCanvas.addEventListener('mousedown', e => { isSigning=true; const p=getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); });
+  sigCanvas.addEventListener('mousemove', e => { if(!isSigning) return; const p=getPos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); hasSig=true; });
+  sigCanvas.addEventListener('mouseup', () => isSigning=false);
+  sigCanvas.addEventListener('mouseleave', () => isSigning=false);
+  sigCanvas.addEventListener('touchstart', e => { e.preventDefault(); isSigning=true; const p=getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); }, {passive:false});
+  sigCanvas.addEventListener('touchmove', e => { e.preventDefault(); if(!isSigning) return; const p=getPos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); hasSig=true; }, {passive:false});
+  sigCanvas.addEventListener('touchend', () => isSigning=false);
+}
+
+function clearSig() {
+  if(sigCtx) {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    hasSig = false;
+  }
+}
+
+async function signAndDownload() {
+  const clientName = document.getElementById('es-client-name').value.trim();
+  const clientEmail = document.getElementById('es-client-email').value.trim();
+  const yourName = document.getElementById('es-your-name').value.trim();
+
+  if(!yourName) { alert('Please enter your full name.'); return; }
+  if(!hasSig) { alert('Please draw your signature.'); return; }
+
+  const btn = document.getElementById('esign-submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Generating signed PDF…';
+
+  // Capture signature as image
+  signatureData = sigCanvas.toDataURL('image/png');
+
+  const proposalText = document.getElementById('text').innerText;
+  const clientN = last?.client || clientName || 'Client';
+  const biz = last?.biz || '';
+  const date = new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+  const timestamp = new Date().toLocaleString('en-US', {dateStyle:'full', timeStyle:'short'});
+
+  try {
+    if(!window.jspdf) {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit:'pt', format:'letter' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 60;
+    const contentW = pageW - margin * 2;
+
+    // ── Header ──
+    doc.setFillColor(26, 26, 24);
+    doc.rect(0, 0, pageW, 72, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.setTextColor(250, 249, 246);
+    doc.text('Propos', margin, 45);
+    const pw = doc.getTextWidth('Propos');
+    doc.setTextColor(196, 168, 79);
+    doc.text('ly', margin + pw, 45);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(180, 180, 175);
+    doc.text('AI-powered proposals', margin, 58);
+    doc.text(date, pageW - margin, 45, { align:'right' });
+
+    // ── Meta block ──
+    let y = 100;
+    doc.setFillColor(240, 237, 230);
+    doc.roundedRect(margin, y, contentW, 52, 4, 4, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(26, 26, 24);
+    doc.text('Prepared for', margin + 16, y + 17);
+    doc.text('Prepared by', margin + contentW/2, y + 17);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(13);
+    doc.text(clientN, margin + 16, y + 35);
+    doc.text(biz ? yourName + ', ' + biz : yourName, margin + contentW/2, y + 35);
+    y += 70;
+
+    // ── Gold divider ──
+    doc.setDrawColor(196, 168, 79);
+    doc.setLineWidth(1.5);
+    doc.line(margin, y, pageW - margin, y);
+    y += 20;
+
+    // ── Proposal body ──
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(11);
+    doc.setTextColor(40, 40, 38);
+    const lines = doc.splitTextToSize(proposalText, contentW);
+    const lineH = 16;
+
+    for(let i = 0; i < lines.length; i++) {
+      if(y + lineH > pageH - 60) {
+        addSignedFooter(doc, pageW, pageH, margin, yourName, biz, false);
+        doc.addPage();
+        y = 60;
+      }
+      const line = lines[i];
+      const isHdr = line.length < 42 && line.trim().length > 2 &&
+        /^(Subject|Opening|Challenge|Approach|Receive|Investment|Why Me|Next Steps|Sign)/i.test(line.trim());
+      if(isHdr) {
+        y += 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(26, 26, 24);
+        doc.text(line, margin, y);
+        y += lineH + 2;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.setTextColor(40, 40, 38);
+      } else {
+        doc.text(line, margin, y);
+        y += lineH;
+      }
+    }
+
+    // ── Signature page ──
+    if(y + 260 > pageH - 60) {
+      addSignedFooter(doc, pageW, pageH, margin, yourName, biz, false);
+      doc.addPage();
+      y = 60;
+    }
+
+    y += 24;
+    doc.setDrawColor(220, 215, 205);
+    doc.setLineWidth(0.5);
+    doc.line(margin, y, pageW - margin, y);
+    y += 20;
+
+    // Signature section title
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(26, 26, 24);
+    doc.text('Electronic Signature', margin, y);
+    y += 24;
+
+    // Two signature boxes side by side
+    const boxW = (contentW - 20) / 2;
+
+    // Freelancer box
+    doc.setFillColor(250, 249, 246);
+    doc.roundedRect(margin, y, boxW, 110, 4, 4, 'F');
+    doc.setDrawColor(200, 195, 185);
+    doc.setLineWidth(0.5);
+    doc.roundedRect(margin, y, boxW, 110, 4, 4, 'S');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 116);
+    doc.text('FREELANCER SIGNATURE', margin + 12, y + 16);
+
+    // Embed signature image
+    try {
+      doc.addImage(signatureData, 'PNG', margin + 8, y + 22, boxW - 16, 60);
+    } catch(e) {}
+
+    doc.setDrawColor(180, 175, 165);
+    doc.line(margin + 8, y + 88, margin + boxW - 8, y + 88);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(26, 26, 24);
+    doc.text(yourName, margin + 12, y + 102);
+
+    // Client box
+    const cx = margin + boxW + 20;
+    doc.setFillColor(250, 249, 246);
+    doc.roundedRect(cx, y, boxW, 110, 4, 4, 'F');
+    doc.setDrawColor(200, 195, 185);
+    doc.roundedRect(cx, y, boxW, 110, 4, 4, 'S');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 116);
+    doc.text('CLIENT SIGNATURE', cx + 12, y + 16);
+    doc.setFontSize(10);
+    doc.setTextColor(160, 155, 145);
+    doc.text('Awaiting client signature', cx + 12, y + 60);
+    doc.setDrawColor(180, 175, 165);
+    doc.line(cx + 8, y + 88, cx + boxW - 8, y + 88);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(26, 26, 24);
+    doc.text(clientName || '____________________', cx + 12, y + 102);
+    y += 128;
+
+    // Audit trail
+    doc.setFillColor(240, 237, 230);
+    doc.roundedRect(margin, y, contentW, 62, 4, 4, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(100, 96, 88);
+    doc.text('AUDIT TRAIL', margin + 12, y + 16);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(80, 76, 70);
+    doc.text('Signed by: ' + yourName + (clientEmail ? ' · Sent to: ' + clientEmail : ''), margin + 12, y + 30);
+    doc.text('Timestamp: ' + timestamp, margin + 12, y + 43);
+    doc.text('This document was signed electronically under the U.S. ESIGN Act · getproposly.com', margin + 12, y + 56);
+    y += 78;
+
+    addSignedFooter(doc, pageW, pageH, margin, yourName, biz, true);
+
+    doc.save(`Signed Proposal - ${clientN}.pdf`);
+
+    // Update UI
+    hideEsign();
+    document.getElementById('signed-badge').classList.add('show');
+    document.getElementById('signed-name-display').textContent = yourName;
+    document.getElementById('signed-time-display').textContent = new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+
+    btn.disabled = false;
+    btn.innerHTML = '✍ Sign & Download Signed PDF';
+
+  } catch(err) {
+    btn.disabled = false;
+    btn.innerHTML = '✍ Sign & Download Signed PDF';
+    alert('Error generating PDF: ' + err.message);
+  }
+}
+
+function addSignedFooter(doc, pageW, pageH, margin, name, biz, signed) {
+  doc.setFillColor(240, 237, 230);
+  doc.rect(0, pageH - 36, pageW, 36, 'F');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(100, 100, 96);
+  const label = signed ? '✓ Electronically signed · ' : '';
+  doc.text(label + 'Generated by Proposly · getproposly.com', margin, pageH - 16);
+  doc.text(biz ? name + ' · ' + biz : name, pageW - margin, pageH - 16, { align:'right' });
+}
+
+/* Enter key on email modal */
+document.getElementById('email-input').addEventListener('keydown', e => {
+  if(e.key==='Enter') submitEmail();
+});
+
+/* ── PDF Export ── */
+async function downloadPDF() {
+  const text = document.getElementById('text').innerText;
+  const clientName = last?.client || 'Client';
+  const yourName = last?.name || 'Freelancer';
+  const yourBiz = last?.biz || '';
+  const date = new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+
+  // Load jsPDF dynamically
+  if(!window.jspdf) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'letter' });
+
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const margin = 60;
+  const contentW = pageW - margin * 2;
+
+  // ── Header bar ──
+  doc.setFillColor(26, 26, 24);
+  doc.rect(0, 0, pageW, 72, 'F');
+
+  // Logo text
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(250, 249, 246);
+  doc.text('Propos', margin, 45);
+
+  // Gold "ly"
+  const proposWidth = doc.getTextWidth('Propos');
+  doc.setTextColor(196, 168, 79);
+  doc.text('ly', margin + proposWidth, 45);
+
+  // Tagline
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(180, 180, 175);
+  doc.text('AI-powered proposals', margin, 58);
+
+  // Date top right
+  doc.setFontSize(9);
+  doc.setTextColor(180, 180, 175);
+  doc.text(date, pageW - margin, 45, { align:'right' });
+
+  // ── Proposal meta ──
+  let y = 100;
+
+  doc.setFillColor(240, 237, 230);
+  doc.roundedRect(margin, y, contentW, 52, 4, 4, 'F');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(26, 26, 24);
+  doc.text('Prepared for', margin + 16, y + 18);
+  doc.text('Prepared by', margin + contentW/2, y + 18);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(13);
+  doc.setTextColor(26, 26, 24);
+  doc.text(clientName, margin + 16, y + 36);
+  doc.text(yourBiz ? yourName + ', ' + yourBiz : yourName, margin + contentW/2, y + 36);
+
+  y += 72;
+
+  // ── Gold divider ──
+  doc.setDrawColor(196, 168, 79);
+  doc.setLineWidth(1.5);
+  doc.line(margin, y, pageW - margin, y);
+  y += 20;
+
+  // ── Proposal body ──
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.setTextColor(40, 40, 38);
+
+  const lines = doc.splitTextToSize(text, contentW);
+  const lineH = 16;
+
+  for(let i = 0; i < lines.length; i++) {
+    if(y + lineH > pageH - 60) {
+      // Footer before new page
+      addFooter(doc, pageW, pageH, margin, yourName, yourBiz);
+      doc.addPage();
+      y = 60;
+    }
+
+    const line = lines[i];
+
+    // Detect section headers (short lines that look like titles)
+    const isHeader = line.length < 40 && line.trim().length > 0 &&
+      (line.includes('Challenge') || line.includes('Approach') ||
+       line.includes('Receive') || line.includes('Investment') ||
+       line.includes('Why Me') || line.includes('Next Steps') ||
+       line.includes('Subject') || line.includes('Opening') ||
+       line.match(/^[A-Z][^a-z]{0,3}[A-Z]/));
+
+    if(isHeader) {
+      y += 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(26, 26, 24);
+      doc.text(line, margin, y);
+      y += lineH + 2;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(40, 40, 38);
+    } else {
+      doc.text(line, margin, y);
+      y += lineH;
+    }
+  }
+
+  // ── Footer on last page ──
+  addFooter(doc, pageW, pageH, margin, yourName, yourBiz);
+
+  doc.save(`Proposal - ${clientName}.pdf`);
+}
+
+function addFooter(doc, pageW, pageH, margin, name, biz) {
+  doc.setFillColor(240, 237, 230);
+  doc.rect(0, pageH - 36, pageW, 36, 'F');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(100, 100, 96);
+  doc.text('Generated by Proposly · getproposly.com', margin, pageH - 16);
+  doc.text(biz ? name + ' · ' + biz : name, pageW - margin, pageH - 16, { align:'right' });
+}
+</script>
+</body>
+</html>
